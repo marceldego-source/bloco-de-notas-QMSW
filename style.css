@@ -1,0 +1,309 @@
+/* ========== Variáveis de cor ========== */
+/* Equivalem às "Variáveis" do Figma: mudou aqui, mudou na página toda */
+:root {
+  --preto: #292A2B;
+  --branco: #F1E8D9;
+  --verde: #224C2E;
+  --vermelho: #601922;
+  --dourado: #BC9049;
+  --verde-claro: #D1D2BF;
+}
+
+/* ========== Reset ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========== Base ========== */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--preto);
+  color: var(--preto);
+}
+
+/* Frame da página: largura de celular, centralizado no desktop */
+.pagina {
+  width: 100%;
+  max-width: 403px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--branco);
+}
+
+/* ========== Cabeçalho ========== */
+.cabecalho {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 80px 40px 40px;
+}
+
+.logo {
+  width: 220px;
+  min-width: 0;
+  height: auto;
+}
+
+.opcoes {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.opcoes svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--verde);
+  stroke-width: 3;
+}
+
+/* ========== Bloco (categorias e faixas) ========== */
+.bloco {
+  width: 100%;
+}
+
+/* ========== Rodapé ========== */
+.etiqueta {
+  padding: 40px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.etiqueta p {
+  font-size: 16px;
+  line-height: 19px;
+}
+
+/* ========== Sprite de ícones (fica escondido) ========== */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ========== Categoria ========== */
+.categoria-titulo {
+  display: flex;
+  align-items: center;
+  height: 80px;
+  padding: 10px 40px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 42px;
+  color: var(--verde);
+}
+
+.lista {
+  list-style: none;
+}
+
+/* ========== Faixa ========== */
+.faixa {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 21px;
+  height: 48px;
+  padding: 8px 40px;
+}
+
+/* Faixas ímpares (1ª, 3ª, 5ª...) têm fundo verde claro */
+.faixa:nth-child(odd) {
+  background: var(--verde-claro);
+}
+
+.faixa-nome {
+  flex: 1;
+  font-family: 'Special Elite', cursive;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 24px;
+  color: var(--preto);
+  position: relative;  /* novo */
+  top: 3px;            /* novo: ajuste fino da posição vertical */
+}
+
+.faixa-controles {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+}
+
+.marcadores {
+  display: flex;
+}
+
+/* ========== Marcadores ========== */
+.marcador {
+  --marcador-fundo: var(--branco);
+  width: 42px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.marcador svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.caixa-fundo {
+  fill: var(--marcador-fundo);
+}
+
+.caixa-contorno {
+  fill: var(--verde);
+}
+
+/* Estados marcados */
+.marcador.dourado.marcado {
+  --marcador-fundo: var(--dourado);
+}
+
+.marcador.preto.marcado {
+  --marcador-fundo: var(--preto);
+}
+
+/* ========== Botão de comentário ========== */
+.comentario-botao {
+  width: 36px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.comentario-botao svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--verde);
+}
+
+/* ========== Aviso (mensagem temporária) ========== */
+.aviso {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  width: calc(100% - 32px);
+  max-width: 371px;
+  padding: 16px 20px;
+  background: var(--vermelho);
+  color: var(--branco);
+  font-size: 16px;
+  line-height: 22px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  z-index: 10;
+}
+
+.aviso.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ========== Comentário (pop-up) ========== */
+.comentario {
+  position: relative;
+}
+
+/* Quando aberto, fica na frente das faixas seguintes */
+.comentario.aberto {
+  z-index: 5;
+}
+
+.comentario-caixa {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: calc(100% + 8px);
+  width: min(260px, calc(100vw - 100px));
+  min-height: 100px;
+  padding: 10px 12px;
+  background: #eeeeee;
+  border: 2px solid var(--verde);
+  font-family: 'Special Elite', cursive;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--preto);
+  resize: none;
+  overflow: hidden;
+}
+
+.comentario-caixa:focus {
+  outline: none;
+  border-color: var(--dourado);
+}
+
+.comentario.aberto .comentario-caixa {
+  display: block;
+}
+
+/* ========== Menu de opções ========== */
+.opcoes-area {
+  position: relative;
+  flex: none;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 210px;
+  background: var(--branco);
+  border: 2px solid var(--verde);
+  z-index: 20;
+}
+
+.menu.aberto {
+  display: block;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  background: none;
+  border: none;
+  font-family: 'Special Elite', cursive;
+  font-size: 18px;
+  line-height: 22px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--preto);
+  cursor: pointer;
+}
+
+.menu-item + .menu-item {
+  border-top: 2px solid var(--verde-claro);
+}
+
+.menu-item:hover {
+  background: var(--verde-claro);
+}
+
+/* Ação destrutiva em vermelho */
+.menu-item-perigo {
+  color: var(--vermelho);
+}
