@@ -212,6 +212,26 @@ function limparAnotacoes() {
   });
 }
 
+// ========== Ajuda das categorias ==========
+// Fecha todas as mensagens de ajuda abertas
+function fecharAjudas() {
+  document.querySelectorAll('.ajuda-caixa.aberta').forEach(function (caixa) {
+    caixa.classList.remove('aberta');
+  });
+
+  document.querySelectorAll('.ajuda-botao').forEach(function (botao) {
+    botao.setAttribute('aria-expanded', 'false');
+  });
+}
+
+// Abre a mensagem da categoria cujo botão foi clicado
+function abrirAjuda(botao) {
+  const caixa = botao.closest('.categoria-cabecalho').querySelector('.ajuda-caixa');
+
+  caixa.classList.add('aberta');
+  botao.setAttribute('aria-expanded', 'true');
+}
+
 // ========== Eventos ==========
 const bloco = document.querySelector('.bloco');
 
@@ -219,6 +239,22 @@ const bloco = document.querySelector('.bloco');
 document.addEventListener('click', function (evento) {
   // Clique dentro da caixa de texto: não faz nada (o usuário está digitando)
   if (evento.target.closest('.comentario-caixa')) return;
+    // Clique no ícone de interrogação: abre a ajuda (ou fecha, se já estava aberta)
+  const botaoAjuda = evento.target.closest('.ajuda-botao');
+  if (botaoAjuda) {
+    const estavaAberta = botaoAjuda.getAttribute('aria-expanded') === 'true';
+
+    fecharAjudas();
+    fecharComentarios();
+    fecharMenu();
+    if (!estavaAberta) {
+      abrirAjuda(botaoAjuda);
+    }
+    return;
+  }
+
+  // Qualquer outro clique fecha a ajuda aberta
+  fecharAjudas();
 
   // Clique no botão de opções: fecha comentários e alterna o menu
   if (evento.target.closest('.opcoes')) {

@@ -94,11 +94,17 @@ body {
 }
 
 /* ========== Categoria ========== */
-.categoria-titulo {
+.categoria-cabecalho {
+  position: relative;
   display: flex;
+  flex-direction: row;
   align-items: center;
+  gap: 10px;
   height: 80px;
   padding: 10px 40px;
+}
+
+.categoria-titulo {
   font-family: 'IBM Plex Sans', sans-serif;
   font-weight: 700;
   font-size: 32px;
@@ -177,7 +183,7 @@ body {
 }
 
 .marcador.preto.marcado {
-  --marcador-fundo: var(--preto);
+  --marcador-fundo: var(--verde);
 }
 
 /* ========== Botão de comentário ========== */
@@ -305,5 +311,48 @@ body {
 
 /* Ação destrutiva em vermelho */
 .menu-item-perigo {
+  color: var(--vermelho);
+}
+
+/* ========== Ajuda da categoria (ícone de interrogação) ========== */
+.ajuda-botao {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.ajuda-botao svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--dourado);
+}
+
+.ajuda-caixa {
+  display: none;
+  position: absolute;
+  top: 83%;
+  left: 40px;
+  right: 40px;
+  padding: 16px 18px;
+  background: #FFFFFF;
+  border: 2px solid var(--dourado);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--preto);
+  z-index: 15;
+}
+
+.ajuda-caixa.aberta {
+  display: block;
+}
+
+.ajuda-caixa strong {
+  font-weight: 700;
   color: var(--vermelho);
 }
